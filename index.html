@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Moghadam</title>
+<meta name="description" content="Noah Moghadam, game systems programmer working in Unreal Engine 5. Procedural dungeons, minigame frameworks and designer-friendly tools.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- LEFT NAVIGATION: to add a project, copy one <li> here and one <section class="project"> below -->
+<header class="rail">
+  <a class="me" href="#intro"><b>Noah Moghadam</b><span>Game Systems Programmer</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#couples-therapy">Couples Therapy</a>
+        <ul>
+          <li><a href="#dungeon-generator">Dungeon generator</a></li>
+          <li><a href="#tether">Tether health bar</a></li>
+          <li><a href="#camera">Weighted camera</a></li>
+        </ul></li>
+      <li><a href="#gosh-jam-it">Gosh Jam It</a>
+        <ul>
+          <li><a href="#minigame-framework">Minigame framework</a></li>
+          <li><a href="#train">Train level</a></li>
+          <li><a href="#directing">Directing the team</a></li>
+        </ul></li>
+      <li><a href="#mattress-stuffing">Mattress Stuffing</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="https://www.linkedin.com/in/noah-moghadam-4ba44423b/">LinkedIn</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="intro">
+  <video data-once muted playsinline preload="auto" poster="assets/img/dungeon-hero.jpg" aria-label="A dungeon from Couples Therapy generating itself room by room"><source src="assets/video/dungeon-hero.mp4" type="video/mp4"></video>
+  <div>
+    <h1>Noah Moghadam</h1>
+    <p>I build scalable, designer-friendly game systems in Unreal Engine 5.</p>
+    <p class="row"><a class="btn" href="assets/Noah_Moghadam_Resume_2026.pdf">Resume</a> <a class="btn line" href="#couples-therapy">See the systems</a></p>
+  </div>
+  <small>My dungeon generator building a level for Couples Therapy</small>
+</section>
+
+<section class="pad about" id="about">
+  <img src="assets/img/noah.jpg" alt="Noah Moghadam in a red suit" width="640" height="640">
+  <div>
+    <h2>About me</h2>
+    <p class="lead">Systems programming is my main gig. I focus on systems that are easy to modify later, keep tech debt low, and make sense to the designers who use them.</p>
+    <p>I directed Gosh Jam It, an online multiplayer shooter that is out now on Steam, and managed its team of 15. I'm currently building the procedural dungeons for Couples Therapy.</p>
+    <p>My second degree is in animation and VFX, with a focus on character animation.</p>
+  </div>
+</section>
+
+<!-- PROJECT 1 -->
+<section class="project ct" id="couples-therapy">
+  <header>
+    <img src="assets/img/couples-therapy.jpg" alt="Couples Therapy title art: two characters pulling on a rope in front of a heart" width="1280" height="720">
+    <div>
+      <h2>Couples Therapy</h2>
+      <p>A two-player dungeon crawler where you're tied to your partner, and the only way to get free is to defeat the Evil Wizard Therapist.</p>
+      <dl>
+        <div><dt>Role</dt><dd>Core programmer</dd></div>
+        <div><dt>Studio</dt><dd>GamerTagStudios</dd></div>
+        <div><dt>Team</dt><dd>6 people</dd></div>
+        <div><dt>Dates</dt><dd>Sept 2025 to present</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+      </dl>
+      <a class="btn" href="https://www.youtube.com/watch?v=e9rPuV-5veY">Watch the trailer</a>
+    </div>
+  </header>
+
+  <article id="dungeon-generator">
+    <div class="text">
+      <h3>Dungeon generator</h3>
+      <p class="lead">One algorithm that a level designer can turn into many different experiences.</p>
+      <p>Players pick a level in the elevator lobby and the dungeon generates in the background. It fills itself with enemies, decoration, lighting, treasure and bosses at a set difficulty, and it runs from a seed.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Start</b> Place a starting room and list its exits.</li>
+      <li><b>Pick</b> Choose a possible exit and spawn a new room behind that wall.</li>
+      <li><b>Update</b> Remove the used exit from the ordered list and add the new room's exits.</li>
+      <li><b>Repeat</b> Keep walking until the zone reaches its preset room count.</li>
+    </ol>
+    <div class="two">
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/dungeon-top.jpg"><source src="assets/video/dungeon-top.mp4" type="video/mp4"></video><figcaption>A full dungeon generating, seen from above</figcaption></figure>
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/dungeon-debug.jpg"><source src="assets/video/dungeon-debug.mp4" type="video/mp4"></video><figcaption>The same system with debug drawing turned on</figcaption></figure>
+    </div>
+    <div class="split">
+      <div class="text">
+        <h4>Zones are data, not code</h4>
+        <p>Each cycle of the generator is a zone, driven by a data asset called <code>Zone_Structure</code>. Designers use it to set:</p>
+        <ul>
+          <li>room count and enemy spawn rates</li>
+          <li>the item pool, charms and weapons</li>
+          <li>the music that plays</li>
+          <li>whether players face a miniboss or hunt for a key</li>
+        </ul>
+      </div>
+      <figure><img loading="lazy" src="assets/img/zone-structure.png" alt="Zone_Structure settings in Unreal: room amount, dungeon strength, music, spawn rates, gate method, item pool" width="734" height="620"><figcaption>A Zone_Structure asset in the editor</figcaption></figure>
+    </div>
+    <div class="split flip">
+      <figure><img loading="lazy" src="assets/img/decorated-room.jpg" alt="A generated office room with rugs, sofas and cubicles" width="1200" height="675"></figure>
+      <div class="text">
+        <h4>Dungeon decorator</h4>
+        <p>Actors change and decorate themselves from the RNG seed and their parent room's settings.</p>
+      </div>
+    </div>
+  </article>
+
+  <article id="tether" class="split">
+    <div class="text">
+      <h3>Tether health bar</h3>
+      <p class="lead">The health bar is the rope between the two players.</p>
+      <p>When one player takes damage, the tether gets shorter.</p>
+      <p class="todo">Noah: add how the length is calculated, and one problem you had to solve.</p>
+    </div>
+    <figure><img loading="lazy" src="assets/img/tether.jpg" alt="Two players joined by a green tether, with a rope-framed health display below" width="1200" height="675"></figure>
+  </article>
+
+  <article id="camera" class="split flip">
+    <figure><img loading="lazy" src="assets/img/camera-blueprint.jpg" alt="Camera Follow Logic in the BP_Camera_Actor_V1 event graph" width="1200" height="668"><figcaption>Camera follow logic in Blueprint</figcaption></figure>
+    <div class="text">
+      <h3>Weighted camera</h3>
+      <p>The camera follows the players and any target actors. Enemies can spawn with a camera weight, which keeps players, enemies and bosses on screen together.</p>
+    </div>
+  </article>
+
+  <article id="items" class="split">
+    <div class="text">
+      <h3>Items and inventory</h3>
+      <p>The item system interfaces with weapons, inventory and charms.</p>
+      <p>I also built the music manager, which any actor can call, and the elevator lobby that serves as the game's hub.</p>
+      <p class="todo">Noah: add how a designer creates a new item.</p>
+    </div>
+    <figure><video muted loop playsinline controls preload="none" poster="assets/img/inventory.jpg"><source src="assets/video/inventory.mp4" type="video/mp4"></video><figcaption>Picking up items and opening both inventories</figcaption></figure>
+  </article>
+</section>
+
+<!-- PROJECT 2 -->
+<section class="project gji" id="gosh-jam-it">
+  <header>
+    <img class="tall" src="assets/img/gosh-jam-it.jpg" alt="Gosh Jam It cover art: a cartoon cowboy holding a shotgun" width="720" height="1080">
+    <div>
+      <h2>Gosh Jam It</h2>
+      <p>An online multiplayer PvP shooter built on one question: what if the gun was jammed 80% of the time?</p>
+      <dl>
+        <div><dt>Role</dt><dd>Director and systems programmer</dd></div>
+        <div><dt>Studio</dt><dd>HighNoon Studios LLC</dd></div>
+        <div><dt>Team</dt><dd>15, with subcontractors</dd></div>
+        <div><dt>Dates</dt><dd>Sept 2025 to Aug 2026</dd></div>
+        <div><dt>Status</dt><dd>Released on Steam</dd></div>
+      </dl>
+      <p class="row"><a class="btn" href="https://store.steampowered.com/app/4788440/Gosh_Jam_It/">Get it on Steam</a> <a class="btn line" href="https://www.youtube.com/watch?v=tD1VtT8EWf8">Watch the trailer</a></p>
+    </div>
+  </header>
+
+  <article id="minigame-framework">
+    <div class="text">
+      <h3>Jamming and minigame framework</h3>
+      <p class="lead">When your gun jams, you have to win a minigame to fire again.</p>
+      <p>I prototyped the jamming mechanic, then built a pipeline so the team could add and test new minigames quickly.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Master weapon</b> Holds its jam odds, a blacklist and whitelist of minigames, and what it fires.</li>
+      <li><b>Jamming component</b> Runs the jam logic on the player and any modifiers, such as being unjammable.</li>
+      <li><b>Minigame container</b> Connects controller input to the minigame and shows the progress bar.</li>
+      <li><b>Minigame base</b> The parent of every minigame, so a new one starts with the shared work done.</li>
+    </ol>
+    <div class="two">
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/minigame-1.jpg"><source src="assets/video/minigame-1.mp4" type="video/mp4"></video></figure>
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/minigame-2.jpg"><source src="assets/video/minigame-2.mp4" type="video/mp4"></video></figure>
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/minigame-3.jpg"><source src="assets/video/minigame-3.mp4" type="video/mp4"></video></figure>
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/minigame-4.jpg"><source src="assets/video/minigame-4.mp4" type="video/mp4"></video></figure>
+    </div>
+  </article>
+
+  <article id="train" class="split">
+    <div class="text">
+      <h3>Moving train level</h3>
+      <p>I scripted a level where the fight happens on top of a moving train.</p>
+      <p class="todo">Noah: add how the train moves and how players stay attached to it.</p>
+      <h4>Funny bullets</h4>
+      <p>A cartoon game needs cartoon physics. I prototyped and built custom bullets that bounce off walls, make zoom noises and damage what they hit. <a href="https://www.youtube.com/watch?v=pdd1eqAQWGo">Watch the bullet physics demo</a></p>
+    </div>
+    <figure><img loading="lazy" src="assets/img/train.jpg" alt="A steam train crossing the desert in the Unreal editor" width="1200" height="633"></figure>
+  </article>
+
+  <article id="directing">
+    <div class="text">
+      <h3>Directing the team</h3>
+      <p class="lead">I took the game from concept to prototype to release, and managed everyone on it.</p>
+    </div>
+    <ul class="cols">
+      <li><b>People</b> 13 staff including me, or 15 with our subcontractors. I broke down and assigned tasks for junior programmers.</li>
+      <li><b>Production</b> Timelines, workflows, source control and day-to-day coordination.</li>
+      <li><b>Business</b> Finding a client, contracts, funding and marketing.</li>
+    </ul>
+    <blockquote>"This was one of the best undergraduate projects I've seen."<cite>Rob Howard <span class="todo">Noah: add their job title</span></cite></blockquote>
+  </article>
+</section>
+
+<!-- PROJECT 3 -->
+<section class="project ms" id="mattress-stuffing">
+  <header>
+    <img src="assets/img/mattress-stuffing.jpg" alt="Mattress Stuffing title screen: a detective standing in a pool of blue light" width="1280" height="700">
+    <div>
+      <h2>Mattress Stuffing</h2>
+      <p>A noir detective RPG with a comic book look.</p>
+      <dl>
+        <div><dt>Role</dt><dd>Programmer and VFX artist</dd></div>
+        <div><dt>Studio</dt><dd>G3 Productions</dd></div>
+        <div><dt>Team</dt><dd>6 people</dd></div>
+        <div><dt>Dates</dt><dd>Jan 2025 to May 2025</dd></div>
+      </dl>
+      <a class="btn" href="https://www.youtube.com/watch?v=FCB-640G2fA">Watch the sizzle reel</a>
+    </div>
+  </header>
+  <article id="noir-shader">
+    <div class="split">
+    <div class="text">
+      <h3>Noir shader</h3>
+      <p class="lead">Any scene becomes a comic book panel, with no re-texturing.</p>
+      <p>I built the shader in Unreal Engine 5 with simple controls, so level designers could change a scene's palette themselves.</p>
+    </div>
+      <figure><video muted loop playsinline controls preload="none" poster="assets/img/noir-shader.jpg"><source src="assets/video/noir-shader.mp4" type="video/mp4"></video><figcaption>Turning the shader on in the editor</figcaption></figure>
+    </div>
+    <div class="two">
+      <figure><img loading="lazy" src="assets/img/noir-before.jpg" alt="Test scene with standard Unreal lighting" width="900" height="424"><figcaption>Before</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/noir-orange.jpg" alt="The same scene in black and orange" width="900" height="424"><figcaption>Orange palette</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/noir-teal.jpg" alt="The same scene in black and teal" width="900" height="424"><figcaption>Teal palette</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/noir-purple.jpg" alt="The same scene in black and purple" width="900" height="424"><figcaption>Purple palette</figcaption></figure>
+    </div>
+    <p class="text">I also worked on the dialogue, camera, and save and load systems.</p>
+  </article>
+</section>
+
+<section class="pad" id="resume">
+  <h2>Resume</h2>
+  <p><a class="btn" href="assets/Noah_Moghadam_Resume_2026.pdf">Download PDF</a></p>
+  <ul class="jobs">
+    <li><span>Sept 2025 to Aug 2026</span><div><b>Director and game systems programmer</b> HighNoon Studios LLC, Gosh Jam It</div></li>
+    <li><span>Sept 2025 to present</span><div><b>Game systems programmer</b> GamerTagStudios, Couples Therapy</div></li>
+    <li><span>Jan 2025 to May 2025</span><div><b>Game artist and programmer</b> G3 Productions, Mattress Stuffing</div></li>
+    <li><span>Aug 2021 to May 2026</span><div><b>Purdue University</b> Animation and VFX, with a dual degree in Game Development and Design</div></li>
+  </ul>
+  <dl class="skills">
+    <div><dt>Engine</dt><dd>Unreal Engine 5, Blueprints</dd></div>
+    <div><dt>Languages</dt><dd>Python, JavaScript, HTML</dd></div>
+    <div><dt>Art and animation</dt><dd>Maya, Blender, Houdini, After Effects, Photoshop, Illustrator</dd></div>
+    <div><dt>Production</dt><dd>Project management, documentation, team communication</dd></div>
+  </dl>
+</section>
+
+<footer class="pad" id="contact">
+  <h2>Contact</h2>
+  <p class="lead">I'm looking for a game systems programmer role.</p>
+  <p><a href="mailto:moghanoa000@gmail.com">moghanoa000@gmail.com</a></p>
+  <p class="row"><a href="https://www.linkedin.com/in/noah-moghadam-4ba44423b/">LinkedIn</a> <a href="https://github.com/NoahMoghadam">GitHub</a> <a href="https://www.youtube.com/watch?v=0T7fIXGo_DA">Animation reel</a></p>
+</footer>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
