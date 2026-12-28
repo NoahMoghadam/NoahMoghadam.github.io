@@ -1,8 +1,21 @@
-// Clips play only while on screen, and never for visitors who ask for less motion.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const play = new IntersectionObserver(items => items.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting && !target.ended) target.play().catch(() => {});
-    else target.pause();
+// Clips play only while on screen, and never on their own for visitors who ask for less motion.
+// Each clip gets one Pause/Play button in place of the browser's full control bar.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('figure video').forEach(v => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'toggle';
+  const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.classList.toggle('paused', v.paused); };
+  b.onclick = () => { v.dataset.held = v.paused ? '' : '1'; v.paused ? v.play() : v.pause(); };
+  v.onplay = v.onpause = label;
+  v.controls = false;
+  v.after(b);
+  label();
+});
+if (!still) {
+  const play = new IntersectionObserver(items => items.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause();
+    else if (!v.ended && !v.dataset.held) v.play().catch(() => {});
   }), { threshold: 0.35 });
   document.querySelectorAll('video').forEach(v => play.observe(v));
 }
